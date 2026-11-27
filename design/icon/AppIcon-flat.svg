@@ -1,0 +1,61 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+<!-- Easy Catch app icon, flat: the five layers in this folder over the background gradient. Full-bleed square:
+     macOS masks the corners itself and adds its own effects, so there is no shape mask and no shadow here. -->
+<defs><linearGradient id="background" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3474BA"/><stop offset="1" stop-color="#0F4C81"/></linearGradient></defs>
+<rect width="1024" height="1024" fill="url(#background)"/>
+<g fill="none">
+<g id="export - 1-folder-back">
+<g id="Layer 1 - folder back">
+<path id="tab" d="M175.04 435.76C175.04 425.723 175.04 420.705 175.87 416.532C179.279 399.395 192.675 385.999 209.812 382.59C213.985 381.76 219.003 381.76 229.04 381.76H391.04C401.077 381.76 406.095 381.76 410.268 382.59C427.405 385.999 440.801 399.395 444.21 416.532C445.04 420.705 445.04 425.723 445.04 435.76V435.76C445.04 445.797 445.04 450.815 444.21 454.988C440.801 472.125 427.405 485.521 410.268 488.93C406.095 489.76 401.077 489.76 391.04 489.76H229.04C219.003 489.76 213.985 489.76 209.812 488.93C192.675 485.521 179.279 472.125 175.87 454.988C175.04 450.815 175.04 445.797 175.04 435.76V435.76Z" fill="#86B4E3"/>
+<path id="back panel" d="M175.04 523.456C175.04 492.004 175.04 476.277 181.161 464.264C186.545 453.697 195.137 445.105 205.704 439.721C217.717 433.6 233.443 433.6 264.896 433.6H759.104C790.557 433.6 806.283 433.6 818.296 439.721C828.863 445.105 837.455 453.697 842.839 464.264C848.96 476.277 848.96 492.004 848.96 523.456V797.344C848.96 828.797 848.96 844.523 842.839 856.536C837.455 867.103 828.863 875.695 818.296 881.079C806.283 887.2 790.557 887.2 759.104 887.2H264.896C233.444 887.2 217.717 887.2 205.704 881.079C195.137 875.695 186.545 867.103 181.161 856.536C175.04 844.523 175.04 828.797 175.04 797.344V523.456Z" fill="#86B4E3"/>
+</g>
+</g>
+</g>
+<g fill="none">
+<g id="export - 2-documents-behind">
+<g id="Layer 2 - documents behind">
+<g id="document left">
+<rect x="138.077" y="311.926" width="324" height="410.4" rx="43.2" transform="rotate(-12 138.077 311.926)" fill="#D4E4F5"/>
+<rect id="thumbnail" x="179.067" y="338.545" width="254.88" height="209.52" rx="25.92" transform="rotate(-12 179.067 338.545)" fill="#B4D0EE"/>
+<rect id="line 1" x="228.242" y="569.896" width="183.6" height="25.92" rx="12.96" transform="rotate(-12 228.242 569.896)" fill="#B4D0EE"/>
+<rect id="line 2" x="237.673" y="614.265" width="127.44" height="25.92" rx="12.96" transform="rotate(-12 237.673 614.265)" fill="#B4D0EE"/>
+</g>
+<g id="document right">
+<rect x="565.214" y="244.426" width="324" height="410.4" rx="43.2" transform="rotate(10 565.214 244.426)" fill="#E8F0FA"/>
+<rect id="thumbnail_2" x="593.247" y="284.463" width="254.88" height="209.52" rx="25.92" transform="rotate(10 593.247 284.463)" fill="#C9DDF2"/>
+<rect id="line 1_2" x="552.176" y="517.389" width="183.6" height="25.92" rx="12.96" transform="rotate(10 552.176 517.389)" fill="#C9DDF2"/>
+<rect id="line 2_2" x="544.299" y="562.06" width="127.44" height="25.92" rx="12.96" transform="rotate(10 544.299 562.06)" fill="#C9DDF2"/>
+</g>
+</g>
+</g>
+</g>
+<g fill="none">
+<g id="export - 3-lifted-document">
+<g id="Layer 3 - lifted document">
+<g id="document lifted">
+<rect x="313.181" y="166.445" width="367.2" height="464.4" rx="43.2" transform="rotate(-5 313.181 166.445)" fill="white"/>
+<rect id="thumbnail" x="350.622" y="197.862" width="298.08" height="236.52" rx="25.92" transform="rotate(-5 350.622 197.862)" fill="#CFE0F1"/>
+<rect id="line 1" x="374.342" y="468.986" width="226.8" height="25.92" rx="12.96" transform="rotate(-5 374.342 468.986)" fill="#D8DEE8"/>
+<rect id="line 2" x="378.766" y="519.553" width="149.04" height="25.92" rx="12.96" transform="rotate(-5 378.766 519.553)" fill="#D8DEE8"/>
+</g>
+</g>
+</g>
+</g>
+<g fill="none">
+<g id="export - 4-folder-front">
+<g id="Layer 4 - folder front">
+<path id="front flap" d="M175.04 674.656C175.04 643.203 175.04 627.477 181.161 615.464C186.545 604.897 195.137 596.305 205.704 590.921C217.717 584.8 233.443 584.8 264.896 584.8H759.104C790.557 584.8 806.283 584.8 818.296 590.921C828.863 596.305 837.455 604.897 842.839 615.464C848.96 627.477 848.96 643.204 848.96 674.656V797.344C848.96 828.797 848.96 844.523 842.839 856.536C837.455 867.103 828.863 875.695 818.296 881.079C806.283 887.2 790.557 887.2 759.104 887.2H264.896C233.444 887.2 217.717 887.2 205.704 881.079C195.137 875.695 186.545 867.103 181.161 856.536C175.04 844.523 175.04 828.797 175.04 797.344V674.656Z" fill="#BFD6EE"/>
+</g>
+</g>
+</g>
+<g fill="none">
+<g id="export - 5-selection-tick">
+<g id="Layer 5 - selection tick">
+<circle id="selection circle" cx="392.743" cy="233.205" r="54" fill="#0F4C81" stroke-width="8.64" stroke="white"/>
+<g id="check">
+<path id="Vector" fill="none" d="M371.143 234.285L386.263 249.405L415.423 218.085" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+</g>
+</g>
+</g>
+</g>
+</svg>

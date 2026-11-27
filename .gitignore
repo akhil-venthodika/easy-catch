@@ -1,0 +1,10 @@
+# Xcode: personal settings and build output stay out of git
+xcuserdata/
+*.xcuserstate
+DerivedData/
+build/
+*.xcresult
+.DS_Store
+# Swift packages (spikes)
+.build/
+.swiftpm/

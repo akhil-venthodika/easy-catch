@@ -1,0 +1,18 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="export - 2-documents-behind">
+<g id="Layer 2 - documents behind">
+<g id="document left">
+<rect x="138.077" y="311.926" width="324" height="410.4" rx="43.2" transform="rotate(-12 138.077 311.926)" fill="#D4E4F5"/>
+<rect id="thumbnail" x="179.067" y="338.545" width="254.88" height="209.52" rx="25.92" transform="rotate(-12 179.067 338.545)" fill="#B4D0EE"/>
+<rect id="line 1" x="228.242" y="569.896" width="183.6" height="25.92" rx="12.96" transform="rotate(-12 228.242 569.896)" fill="#B4D0EE"/>
+<rect id="line 2" x="237.673" y="614.265" width="127.44" height="25.92" rx="12.96" transform="rotate(-12 237.673 614.265)" fill="#B4D0EE"/>
+</g>
+<g id="document right">
+<rect x="565.214" y="244.426" width="324" height="410.4" rx="43.2" transform="rotate(10 565.214 244.426)" fill="#E8F0FA"/>
+<rect id="thumbnail_2" x="593.247" y="284.463" width="254.88" height="209.52" rx="25.92" transform="rotate(10 593.247 284.463)" fill="#C9DDF2"/>
+<rect id="line 1_2" x="552.176" y="517.389" width="183.6" height="25.92" rx="12.96" transform="rotate(10 552.176 517.389)" fill="#C9DDF2"/>
+<rect id="line 2_2" x="544.299" y="562.06" width="127.44" height="25.92" rx="12.96" transform="rotate(10 544.299 562.06)" fill="#C9DDF2"/>
+</g>
+</g>
+</g>
+</svg>
