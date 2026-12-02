@@ -3,7 +3,7 @@
 A menu bar app for macOS. It shows the folders you pick in one panel, with real previews, and lets you
 select files from any of them and drag them all out in one go.
 
-Free and open source, MIT licence. Status: not released yet.
+Free and open source, MIT licence.
 
 ## Why
 
@@ -14,12 +14,16 @@ three out in a single drag.
 
 ## What it does
 
-- Lives in the menu bar, no Dock icon. A click opens a panel with a sidebar of your folders.
+- Lives in the menu bar, no Dock icon. A click opens a panel with a sidebar of your folders. A right-click on the icon
+  shows Settings… and Quit Easy Catch.
+- Folders open inside the panel: double-click one to go in. A Back button, ⌘↑ and the path at the top take you back, and a
+  long path folds into a menu. Each sidebar folder remembers where you were until you quit.
 - Grid or list view. Sort by Name, Kind, Date Added, Date Modified or Size. Date groups (Today, Yesterday,
   Previous 7 Days, Earlier) when sorted by date.
 - Real thumbnails for pictures, PDFs and videos. Space opens a Quick Look preview.
 - Click, ⌘-click, ⇧-click, ⌘A, the arrow keys and Esc work as in Finder. A selection circle appears on hover.
-- The selection carries across folders. A bar shows the count, with Share…, Copy and Clear.
+- The selection carries across folders and levels, and a double-click into a folder keeps it. A bar shows the count,
+  with Share…, Copy and Clear. The count opens a list of the folders that hold selected files; a row goes to that folder.
 - Drag the selection out to another app, where it arrives as copies. Or copy it (⌘C) and paste.
 - A file saved into a folder you watch appears in the open panel.
 - Settings: launch at login, your folders, view options, light / dark / system appearance with an accent

@@ -111,11 +111,11 @@ nonisolated struct Selection: Equatable, Sendable {
         base = base.filter { !isGone($0) }
     }
 
-    /// Drops files whose folder is no longer in the list (or can't be found): only files directly inside `folders`
-    /// stay selected. Called by the panel and by Remove in Settings, so it works while the panel is closed (decision 48).
+    /// Drops files that are not inside one of `folders`, at any depth: a file in a subfolder opened inside a listed
+    /// folder stays (decision 54). Called by the panel and by Remove in Settings, so it works while the panel is
+    /// closed (decision 48).
     mutating func keepOnly(inFolders folders: [URL]) {
-        let kept = Set(folders.map { $0.standardizedFileURL.path })
-        prune { !kept.contains($0.deletingLastPathComponent().standardizedFileURL.path) }
+        prune { file in !folders.contains { FolderPath.isInside(file, $0) } }
     }
 
     private mutating func set(_ list: [URL]) {

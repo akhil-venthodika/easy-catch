@@ -17,6 +17,12 @@ final class SelectionModel {
     private(set) var reveal: URL?
 
     @ObservationIgnored private var typed = ""
+    /// The selection as it was just before a plain click on a folder replaced it, with that folder and the time
+    /// (decision 54). It is only good for a double-click on that same folder, soon after.
+    @ObservationIgnored private var beforeFolderClick: (folder: URL, selection: Selection, at: Date)?
+
+    /// How long a remembered selection stays good: long enough for the slowest double-click.
+    static let folderClickWindow: TimeInterval = 2
     @ObservationIgnored private var lastKeyTime = Date.distantPast
 
     var isEmpty: Bool { selection.isEmpty }
@@ -33,6 +39,25 @@ final class SelectionModel {
     func selectAll(_ visible: [URL]) { selection.selectAll(visible) }
     func clear() { selection.clear() }
     func clear(visible: [URL]) { selection.clear(visible: visible) }
+
+    // MARK: Going into a folder
+
+    /// A plain click on a folder is about to replace the selection: remember it, so that a double-click which goes into
+    /// the folder can give it back. Otherwise opening a folder would wipe out what you gathered (decision 54).
+    func rememberBeforeFolderClick(_ folder: URL, now: Date = .now) {
+        beforeFolderClick = (folder, selection, now)
+    }
+
+    /// Gives the selection back as it was before the click that began a double-click into `folder`. Does nothing
+    /// unless that click was on this same folder a moment ago (a ⌘-double-click, or a click long ago, must not bring
+    /// back an old selection), and works once. Files that have gone since are dropped by the panel's usual pruning.
+    func restoreBeforeFolderClick(_ folder: URL, now: Date = .now) {
+        defer { beforeFolderClick = nil }
+        guard let saved = beforeFolderClick, FolderPath.path(saved.folder) == FolderPath.path(folder),
+            now.timeIntervalSince(saved.at) <= Self.folderClickWindow
+        else { return }
+        selection = saved.selection
+    }
 
     // MARK: Drag
 
@@ -63,6 +88,15 @@ final class SelectionModel {
 
     /// Drops files that are gone. Called when a folder's listing changes and when folders leave the list.
     func prune(where isGone: (URL) -> Bool) { selection.prune(where: isGone) }
+
+    /// Drops files whose folder is gone: its last listing failed and it is no longer on disk (deleted, renamed or moved
+    /// behind our back). A folder that exists but can't be read keeps its selected files (Akhil, 2026-11-26).
+    func pruneFilesInMissingFolders(unreadable: (URL) -> Bool, exists: (URL) -> Bool) {
+        selection.prune { file in
+            let folder = file.deletingLastPathComponent()
+            return unreadable(folder) && !exists(folder)
+        }
+    }
 
     /// Drops files whose folder left the list. See `Selection.keepOnly(inFolders:)`.
     func keepOnly(inFolders folders: [URL]) { selection.keepOnly(inFolders: folders) }

@@ -18,10 +18,14 @@ struct EasyCatchApp: App {
     @State private var openRequests = OpenRequests()
     @State private var dragState = DragState()
     @State private var sounds = SoundEffects()
+    @State private var navigation = FolderNavigation()
 
     init() {
         // Before the first window, so the panel never opens in the wrong appearance.
         AppearanceMode.saved.apply()
+        // A right-click on the icon shows Settings… and Quit (decision 53).
+        SettingsOpener.shared.installAtLaunch()
+        StatusItemMenu.shared.start()
     }
 
     var body: some Scene {
@@ -35,6 +39,7 @@ struct EasyCatchApp: App {
                 .environment(openRequests)
                 .environment(dragState)
                 .environment(sounds)
+                .environment(navigation)
                 .accentTheme()
         }
         .menuBarExtraStyle(.window)

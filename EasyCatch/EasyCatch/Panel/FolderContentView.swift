@@ -15,6 +15,7 @@ struct FolderContentView: View {
     let url: URL
 
     @Environment(Catalog.self) private var catalog
+    @Environment(FolderNavigation.self) private var navigation
     @Environment(SelectionModel.self) private var selection
     @Environment(PreviewModel.self) private var preview
     @Environment(OpenRequests.self) private var openRequests
@@ -28,16 +29,24 @@ struct FolderContentView: View {
     @State private var modality = InputModality()
 
     var body: some View {
-        let isLoaded = catalog.hasLoaded(url)
-        let items = catalog.items(in: url)
+        let isLoaded = catalog.hasLoaded(location)
+        let items = catalog.items(in: location)
         // The last listing failed: say so, and don't show files that can't be opened or dragged right now. The catalog
         // keeps the earlier listing, so a selection in this folder survives and the files return when it can be read.
-        let unreadable = catalog.couldntRead(url)
+        let unreadable = catalog.couldntRead(location)
         let showsFiles = isLoaded && !unreadable && !items.isEmpty
 
+        let count = isLoaded && !unreadable ? Text("^[\(items.count) item](inflect: true)") : nil
+
         FileAreaColumn(
-            title: folder.name,
-            subtitle: isLoaded && !unreadable ? Text("^[\(items.count) item](inflect: true)") : nil,
+            header: {
+                // At the top of a listed folder: its name. Inside a folder opened in the panel: the path (decision 54).
+                if navigation.depth(for: folder.id) == 0 {
+                    FolderTitle(title: folder.name, subtitle: count)
+                } else {
+                    PathHeader(folder: folder, count: count)
+                }
+            },
             controls: {
                 if showsFiles {
                     SortMenu(key: $sortKey, order: $sortOrder)
@@ -50,13 +59,40 @@ struct FolderContentView: View {
                         .controlSize(.small)
                         .padding(.bottom, PanelMetrics.emptyStateBottomInset)
                 } else if unreadable {
-                    emptyMessage(Text("Can't read \(folder.name)."))
+                    emptyMessage(Text("Can't read \(title)."))
                 } else if items.isEmpty {
-                    emptyMessage(Text("Nothing in \(folder.name) yet."))
+                    emptyMessage(Text("Nothing in \(title) yet."))
                 } else {
                     files(items)
                 }
-            })
+            }
+        )
+        .background { enclosingFolderShortcut }
+    }
+
+    // MARK: Where we are
+
+    /// The folder shown: the listed folder, or a folder opened inside it (decision 54).
+    private var location: URL { navigation.location(for: folder.id, root: url) }
+
+    /// Its name, for the messages in the empty and unreadable states.
+    private var title: String {
+        navigation.depth(for: folder.id) == 0 ? folder.name : location.lastPathComponent
+    }
+
+    private func enter(_ target: URL) {
+        navigation.enter(target, in: folder.id, root: url)
+    }
+
+    /// ⌘↑ goes up one level. It works in every state, an empty folder too, where nothing else could take you back.
+    private var enclosingFolderShortcut: some View {
+        Button("Enclosing Folder") { navigation.up(in: folder.id) }
+            .focusable(false)
+            .keyboardShortcut(.upArrow, modifiers: .command)
+            .disabled(navigation.depth(for: folder.id) == 0)
+            .opacity(0)
+            .frame(width: 0, height: 0)
+            .accessibilityHidden(true)
     }
 
     private func emptyMessage(_ message: Text) -> some View {
@@ -115,7 +151,8 @@ struct FolderContentView: View {
             modality.start()
         }
         .onDisappear { modality.stop() }
-        .background { shortcuts(visible: visible) }
+        .environment(\.folderEntry, FolderEntry(id: folder.id, root: url))
+        .background { shortcuts(visible: visible, shown: shown) }
     }
 
     /// The files as the keyboard sees them: rows of tiles in the grid (they restart in every date group), one file per
@@ -132,6 +169,16 @@ struct FolderContentView: View {
     // MARK: Mouse
 
     private func click(_ item: CatalogItem, _ modifiers: NSEvent.ModifierFlags, visible: [URL]) {
+        // A double-click on a folder goes in and gives back the selection you had (decision 54), also with ⌘ or ⇧: the
+        // folder you only went through must not stay selected (Akhil's hand test, 2026-12-02). Its first click acts
+        // as usual, after remembering the selection; its second click changes nothing.
+        if item.isFolder {
+            if (NSApp.currentEvent?.clickCount ?? 1) >= 2 {
+                filesHaveFocus = true
+                return
+            }
+            selection.rememberBeforeFolderClick(item.url)
+        }
         if modifiers.contains(.command) {
             selection.toggle(item.url)
         } else if modifiers.contains(.shift) {
@@ -183,6 +230,14 @@ struct FolderContentView: View {
             return .handled
         }
 
+        // Return goes into the selected folder, as ⌘↓ does (decision 54); nothing else about Return changes.
+        if press.key == .return, press.modifiers.isEmpty,
+            let target = FolderOpening.target(selected: selection.urls, items: shown)
+        {
+            enter(target)
+            return .handled
+        }
+
         // Letters jump to the first file starting with them (Finder).
         let letters = press.characters
         if !letters.isEmpty, letters.unicodeScalars.allSatisfy({ CharacterSet.alphanumerics.contains($0) }) {
@@ -193,7 +248,7 @@ struct FolderContentView: View {
     }
 
     /// ⌘A, ⌘C, ⌘O, ⌘1 and ⌘2. The panel has no menu bar, so the shortcuts sit on invisible buttons (as ⌘, and Esc do).
-    private func shortcuts(visible: [URL]) -> some View {
+    private func shortcuts(visible: [URL], shown: [CatalogItem]) -> some View {
         ZStack {
             Button("Select All") { selection.selectAll(visible) }
                 .focusable(false)
@@ -206,6 +261,11 @@ struct FolderContentView: View {
                 .focusable(false)
                 .keyboardShortcut("o", modifiers: .command)
                 .disabled(selection.isEmpty)
+            Button("Open Folder") {
+                if let target = FolderOpening.target(selected: selection.urls, items: shown) { enter(target) }
+            }
+            .focusable(false)
+            .keyboardShortcut(.downArrow, modifiers: .command)
             Button("as Grid") { viewMode = .grid }
                 .focusable(false)
                 .keyboardShortcut("1", modifiers: .command)

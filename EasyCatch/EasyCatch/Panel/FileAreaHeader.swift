@@ -9,26 +9,24 @@
 import SwiftUI
 
 /// A column in the file area with its title row on top. Used by every state: files, first run, folder missing, empty.
-struct FileAreaColumn<Controls: View, Content: View>: View {
-    let title: String
-    var subtitle: Text?
-    @ViewBuilder var controls: Controls
-    @ViewBuilder var content: Content
+/// The header is the folder's name and item count, or, inside a folder opened in the panel, the path (`PathHeader`).
+struct FileAreaColumn<Header: View, Controls: View, Content: View>: View {
+    let header: Header
+    let controls: Controls
+    let content: Content
+
+    init(
+        @ViewBuilder header: () -> Header, @ViewBuilder controls: () -> Controls, @ViewBuilder content: () -> Content
+    ) {
+        self.header = header()
+        self.controls = controls()
+        self.content = content()
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             HStack(spacing: Space.s2) {
-                VStack(alignment: .leading, spacing: 0) {
-                    Text(title)
-                        .font(.headline)
-                        .lineLimit(1)
-                        .truncationMode(.middle)
-                    if let subtitle {
-                        subtitle
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                    }
-                }
+                header
                 Spacer(minLength: 0)
                 controls
             }
@@ -43,7 +41,36 @@ struct FileAreaColumn<Controls: View, Content: View>: View {
     }
 }
 
-extension FileAreaColumn where Controls == EmptyView {
+/// The folder's name with its item count under it (reference screens 1 and 2).
+struct FolderTitle: View {
+    let title: String
+    var subtitle: Text?
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Text(title)
+                .font(.headline)
+                .lineLimit(1)
+                .truncationMode(.middle)
+            if let subtitle {
+                subtitle
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+        }
+    }
+}
+
+extension FileAreaColumn where Header == FolderTitle {
+    init(
+        title: String, subtitle: Text? = nil, @ViewBuilder controls: () -> Controls,
+        @ViewBuilder content: () -> Content
+    ) {
+        self.init(header: { FolderTitle(title: title, subtitle: subtitle) }, controls: controls, content: content)
+    }
+}
+
+extension FileAreaColumn where Header == FolderTitle, Controls == EmptyView {
     init(title: String, @ViewBuilder content: () -> Content) {
         self.init(title: title, subtitle: nil, controls: { EmptyView() }, content: content)
     }

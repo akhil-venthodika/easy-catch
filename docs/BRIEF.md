@@ -48,6 +48,8 @@ QuickFiles and Folder Shelf were not checked (their pages returned 404).
 - Drag several files out to any app.
 - Without dragging: Copy (⌘C) and Share… for the selection, in the right-click menu and the selection bar.
 - Double-click opens a file. Right-click: Open, Show in Finder, Quick Look.
+- Right-click the menu bar icon: a small menu with Settings… and Quit Easy Catch (added 2026-12-01, decision 53).
+- Go into folders inside the panel: double-click, Return or ⌘↓ in; a Back button, ⌘↑ and a path out. The selection and the count carry across levels, and the count opens a list of where the selected files are (added 2026-12-01, decision 54).
 - Settings window (⌘, or the gear in the panel):
   - **General**: launch at login, Quit Easy Catch (also ⌘Q in the panel)
   - **Folders**: add, remove, reorder, label
@@ -61,6 +63,7 @@ QuickFiles and Folder Shelf were not checked (their pages returned 404).
 
 - File management (rename, move, trash). AI grouping will need moves later, so the architecture plans for it.
 - Search across the whole disk, cloud folders, sync.
+- Browsing above a listed folder: the app cannot read it (spike 10).
 - Windows or other platforms.
 
 ## Later
@@ -68,7 +71,7 @@ QuickFiles and Folder Shelf were not checked (their pages returned 404).
 Settings → View: icon size, show item info, list columns (designed in Figma screen 6; decision 39's single date column stands until then) · Global shortcut · search inside a folder · per-folder view · group by kind or folder, text size, grid spacing, label position,
 relative dates · sizes for packages in the list (apps and Keynote or Pages packages show "--" now) · dropping files into a folder · file actions (rename, trash, move) · panel centred under its menu bar icon (needs our own menu bar item, O8) · named themes (each with light
 and dark) · a custom sound set · Dock entry point · macOS older than 26 · signing and notarisation (decided before the public release) ·
-auto-updates · **AI grouping into folders** (on-device first, planned separately).
+auto-updates · the second iteration of the folder header and the selection list (hover and keyboard states of the path items, shorter paths in the list's rows, an enter button on folder tiles) · **AI grouping into folders** (on-device first, planned separately).
 
 ## Done means
 

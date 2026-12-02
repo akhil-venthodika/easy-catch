@@ -16,6 +16,7 @@ dependencies in the MVP. No network access.
 | No Dock icon | The app runs as an agent app (`LSUIElement`) |
 | Settings window | SwiftUI `Settings` scene, opened by ⌘, or the gear. *Spike 2:* the Tahoe workaround (hidden window) |
 | Launch at login | `SMAppService` |
+| Right-click menu on the icon | **MenuBar** (decision 53, spike 9): an `NSEvent` local monitor sees a right-click (or Control-click) on the icon's own `NSStatusBarWindow`, shows a native `NSMenu` (Settings…, Quit) and swallows the click, so the panel doesn't open. `MenuBarExtra` has no hook for this, so it relies on undocumented behaviour (re-checked on each macOS update). Settings… calls a SwiftUI `openSettings` captured by a view in a hidden, never-shown window created at launch (the AppKit `showSettingsWindow:` route is refused by SwiftUI) |
 
 ## 2. Layers
 
@@ -48,7 +49,8 @@ through one layer, with a preview and Undo.
 | **Folders** | The user's folder list and access to it | Picked with an open panel, stored as **read-write security-scoped bookmarks**. Handles stale bookmarks and folders that were moved or deleted (error state). *Spike 6* |
 | **Catalog** | Lists a folder's files and subfolders with the metadata the UI and later AI need: name, kind, type (`UTType`), size, date added, date modified | Sorting and date groups live here (decisions 19, 38). Skips hidden files and partial downloads (decision 30). Watches each folder with a dispatch source, throttled to one report per 150 ms, and rescans when the panel opens (decision 29). Lists any folder location, not only sidebar folders. Listing runs off the main thread, and an older answer never overwrites a newer one. Read-only, never touches the disk |
 | **Thumbnails** | Real previews | `QLThumbnailGenerator` (real previews only, decision 40), cached in memory keyed by file + modified date + size + pixel size; "no preview" is cached too. Only visible tiles and rows ask; the macOS icon shows until the preview arrives |
-| **Selection** | Which files are selected, across folders, in order | Pure logic with no UI, so it can be unit-tested: click, ⌘-click, ⇧-click ranges, ⌘A, arrows, Esc. The cross-folder rule lives here |
+| **Selection** | Which files are selected, across folders, in order | Pure logic with no UI, so it can be unit-tested: click, ⌘-click, ⇧-click ranges, ⌘A, arrows, Esc. The cross-folder rule lives here. Files stay selected at any depth inside a listed folder (`keepOnly`, decision 54); `SelectionPlaces` groups the selection by folder for the list in the bar; `FolderOpening` says when Return or ⌘↓ may go into a folder; the selection before a folder click is remembered so a double-click into the folder can give it back |
+| **Navigation** | Where the user is inside each listed folder: the folders opened one inside the other | Decision 54. `NavigationTrails` (pure, unit-tested: enter, up, go to a level, jump to a folder, fall back to the nearest folder that still exists), wrapped by the observable `FolderNavigation`. Kept in memory per listed folder, never saved. `PathTrail` makes the header's path variants (longest first); the view picks the first that fits. `FolderPath` is the shared, pure path logic. `WatchedFolders` says what the Catalog watches: the listed folders, the folder shown, and the folder of every selected file |
 | **Drag** | Turns the selection into one drag | Files as URLs (spikes 1 and 3, decision 26). Piece 4a (built): SwiftUI `dragContainer` + `dragContainerSelection` over the file area. Piece 4b (decision 47, designed): the drag is started in AppKit (`beginDraggingSession`, one dragging item per file) so the gathering stack can show files that aren't on screen. `DragTracker` (pure logic, unit-tested) turns drag phases into one "started" and one "ended (dropped or not)" per drag for the sounds (decisions 31, 46); it is fed from AppKit's source callbacks once 4b lands |
 | **Quick Look** | Space to preview | AppKit `QLPreviewView` inside a card over the fixed-size panel, so no second window can close the menu bar panel; follows the selection, pager for several files (decision 44) |
 | **Actions** | The only layer allowed to act on files | MVP: open (`NSWorkspace`, with a confirmation above 20 files), Show in Finder, Copy to the clipboard. Later: move, rename, trash, each with a preview first and Undo (`UndoManager`) |
@@ -85,7 +87,7 @@ tools/easy-catch/
   design/icon/              the app icon's layers
   EasyCatch/                Xcode's project folder
     EasyCatch.xcodeproj/    project.xcproj: Xcode 27's readable (JSON-like) project file; folders are synced, so adding files doesn't edit it
-    EasyCatch/              app sources, grouped by layer: Design/ (tokens), Folders/, Catalog/, Thumbnails/, Selection/, Actions/ (open, reveal, copy, Quick Look), Panel/
+    EasyCatch/              app sources, grouped by layer: Design/ (tokens), Folders/, Catalog/, Thumbnails/, Selection/, Actions/ (open, reveal, copy, Quick Look), Panel/, MenuBar/ (the icon's right-click menu and the hidden Settings opener)
     EasyCatchTests/         Swift Testing: selection rules, sorting, bookmark handling
     EasyCatchUITests/       empty for now; can automate the done criteria later (runs on the Mac, no simulator)
 ```

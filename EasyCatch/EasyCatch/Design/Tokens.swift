@@ -49,6 +49,10 @@ enum PanelMetrics {
     static let headerHeight: CGFloat = 36
     static let headerLeading: CGFloat = 14
     static let headerTrailing: CGFloat = 10
+    /// The path in the header (Figma "Subfolders"): the current folder is cut at its end beyond this width, and the
+    /// path items sit this far apart.
+    static let pathCurrentMaxWidth: CGFloat = 110
+    static let pathGap: CGFloat = 3
     /// Empty states (first run, folder missing): large symbol, centred a little above the middle.
     static let emptyStateSymbolSize: CGFloat = 40
     static let emptyStateBottomInset: CGFloat = 56
@@ -68,6 +72,15 @@ enum PanelMetrics {
     static let selectionBarTrailing: CGFloat = 2
     /// The gap between the bar's check and its count.
     static let selectionBarIconGap: CGFloat = 6
+
+    /// The list of folders that hold selected files, above the bar (Figma "Selection list").
+    static let selectionListWidth: CGFloat = 268
+    static let selectionListRow: CGFloat = 46
+    static let selectionListPadding: CGFloat = 6
+    static let selectionListGap: CGFloat = 6
+    /// Between a row's name and its path.
+    static let selectionListTextGap: CGFloat = 1
+    static let selectionListMaxRows = 5
 
     /// The "Couldn't open" notice floats under the header, built like the selection bar.
     static let noticeHeight = selectionBarHeight
@@ -238,6 +251,15 @@ struct SelectionColors {
 
 /// Motion tokens (MOTION.md §1). Reduce Motion turns movement into a fade; the views check it.
 enum Motion {
+    /// Going into a folder, back out, or to a level of the path is a switch, not a transition (Akhil's hand test,
+    /// 2026-12-02): the folder's files replace the old ones at once, and the selection bar and the file area do not
+    /// animate for the moment the selection changes.
+    static func instantly(_ change: () -> Void) {
+        var transaction = Transaction(animation: nil)
+        transaction.disablesAnimations = true
+        withTransaction(transaction, change)
+    }
+
     static let quick = Animation.easeOut(duration: 0.12)
     static let standard = Animation.snappy
     static let gentle = Animation.smooth
